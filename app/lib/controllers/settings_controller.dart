@@ -22,6 +22,10 @@ class SettingsController extends ChangeNotifier {
   String? _backupFolder;
   String? get backupFolder => _backupFolder;
 
+  /// Android grants access through a content URI. File URIs use native paths.
+  static String folderLocation(Uri directory) =>
+      directory.isScheme('file') ? directory.toFilePath() : directory.toString();
+
   Future<void> _load() async {
     _themeMode = await _service.loadThemeMode();
     _autoBackup = await _service.loadAutoBackup();
