@@ -58,6 +58,13 @@ void main() {
     expect(plan.remainingBytes, 1750);
   });
 
+  test('sample timeline starts today even at midnight', () {
+    final midnight = DateTime.utc(2026);
+    final library = buildSampleLibrary(now: midnight);
+    expect(library.first.createdAt, midnight);
+    expect(library.every((item) => !item.createdAt.isAfter(midnight)), isTrue);
+  });
+
   test('sample library backs up three new items and groups duplicates', () {
     final library = buildSampleLibrary(now: DateTime.utc(2026, 3));
     final plan = const SyncPlanner().plan(

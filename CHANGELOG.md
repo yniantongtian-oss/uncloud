@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Migrated app and widget tests to Flutter's standalone Material library and its localization delegates. The app declares the Flutter 3.47 minimum already required by its lockfile.
 - Updated the file picker to 13.6.3 and Provider to 6.1.6. Folder selection now preserves Android document URIs and converts file URIs to native paths.
+- The demo timeline now starts on the current day even when first opened before 6 a.m.
 - CI runs `flutter analyze --fatal-infos`. The app enables strict casts, inference, and raw types, plus a stricter lint set.
 - Direct dependency on `package:crypto` for SHA-256 device ids and picked-file hashes.
 - README feature list matches v0.1: auto backup / map / local AI are labeled as upcoming.
