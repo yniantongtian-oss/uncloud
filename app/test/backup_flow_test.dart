@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uncloud/controllers/settings_controller.dart';
 import 'package:uncloud/l10n/locale_controller.dart';
 import 'package:uncloud/main.dart';
 import 'package:uncloud/ui/settings/settings_page.dart';
@@ -31,6 +32,13 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
     }
   }
+
+  test('backup folder keeps Android grants and decodes local paths', () {
+    const location = 'content://example.documents/tree/primary%3APictures';
+    expect(SettingsController.folderLocation(Uri.parse(location)), location);
+    final local = Uri.parse('file:///Family%20Photos');
+    expect(SettingsController.folderLocation(local), local.toFilePath());
+  });
 
   testWidgets('timeline shows the local sample library', (tester) async {
     await openHome(tester);

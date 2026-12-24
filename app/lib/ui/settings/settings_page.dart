@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../controllers/settings_controller.dart';
@@ -145,10 +145,11 @@ class SettingsPage extends StatelessWidget {
 
   Future<void> _pickFolder(BuildContext context) async {
     try {
-      final path = await FilePicker.getDirectoryPath(
+      final directory = await FilePicker.pickDirectory(
         dialogTitle: context.l10n.settingsBackupFolder,
       );
-      if (path != null && context.mounted) {
+      if (directory != null && context.mounted) {
+        final path = SettingsController.folderLocation(directory);
         await context.read<SettingsController>().setBackupFolder(path);
       }
     } on Exception {

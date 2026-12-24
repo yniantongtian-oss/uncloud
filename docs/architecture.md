@@ -57,6 +57,8 @@ Data flows **down** the stack only (UI → services → engine → protocol); re
 - **First-class gallery UX.** Smooth grid scrolling, gestures, and map integration are table stakes in Flutter; a CLI-quality UI would not be.
 - **Platform channels where needed.** Media-library access and background tasks use each OS's native APIs behind a thin Dart interface, keeping the cross-platform core clean.
 
+The backup folder setting stores a native path for a local `file:` URI. Android document providers can return a `content:` URI instead. The app preserves that URI, including its encoded document identifier.
+
 ### Why a JSON index first, SQLite later?
 
 - **v0.1 optimizes for correctness and readability**, not query performance. A JSON file is diff-able, hand-editable, and trivially recoverable.

@@ -41,7 +41,7 @@ Your photos are the most personal data you own — and today every "easy" option
 - 🔀 **Phone ↔ PC direct transfer** — any file, any size, raw TCP over LAN with SHA-256 verification.
 - 🔐 **Device identity** — ed25519 keys today; X25519 + ChaCha20-Poly1305 wire encryption is v0.2.
 - 🌐 **English / Simplified Chinese UI** — English by default, one-tap switch to Simplified Chinese.
-- 🖼 **Timeline in the app** — gallery shell now; map view is v0.3.
+- 🖼 **Timeline in the app** — a new demo library starts with a sample dated today. Map view is planned for v0.3.
 - 📸 **Local-first backup planner** — the app keeps a JSON library on the device, skips files a paired peer already has (SHA-256), and resumes from the last acknowledged byte. Watching the camera roll is still v0.2; demo mode ships a sample library.
 - 🤖 **On-device duplicates** — exact SHA-256 copies and perceptual (difference-hash) lookalikes, computed locally. Face grouping is still v0.3. Nothing is uploaded.
 
@@ -99,7 +99,7 @@ flutter run          # pick a device: phone, desktop, or emulator
 
 On this machine the desktop app looks for `../core/bin/uncloud.js` (or `UNCLOUD_CORE`). If Node is on `PATH`, it starts `uncloud serve` and drops incoming files in `Documents/Uncloud`. Pairing QR uses the same `uncloud://` payload as `node bin/uncloud.js pair`.
 
-Release builds, e.g. Android: `flutter build apk --release`. Windows desktop needs Visual Studio “Desktop development with C++”. Flutter stable; `intl` is `>=0.20.3 <0.21.0`.
+Release builds, e.g. Android: `flutter build apk --release`. Windows desktop needs Visual Studio “Desktop development with C++”. Use Flutter stable 3.47 or later. The `intl` constraint is `>=0.20.3 <0.21.0`.
 
 ## Architecture
 

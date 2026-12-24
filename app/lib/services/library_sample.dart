@@ -21,8 +21,9 @@ List<MediaItem> buildSampleLibrary({
     final count = 2 + (dayOffset % 5);
     for (var i = 0; i < count; i++) {
       final n = id++;
+      // Anchor the newest demo item to now, even just after midnight.
       final created = clock.subtract(
-        Duration(days: dayOffset, hours: 6 + i, minutes: i * 7),
+        Duration(days: dayOffset, hours: i, minutes: i * 7),
       );
       final isVideo = n % 9 == 0;
       final size = (isVideo ? 24 : 3) * 1024 * 1024 + n * 1024;

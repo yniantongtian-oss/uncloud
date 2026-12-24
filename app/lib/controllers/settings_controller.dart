@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../services/settings_service.dart';
 
@@ -21,6 +21,10 @@ class SettingsController extends ChangeNotifier {
 
   String? _backupFolder;
   String? get backupFolder => _backupFolder;
+
+  /// Android grants access through a content URI. File URIs use native paths.
+  static String folderLocation(Uri directory) =>
+      directory.isScheme('file') ? directory.toFilePath() : directory.toString();
 
   Future<void> _load() async {
     _themeMode = await _service.loadThemeMode();
