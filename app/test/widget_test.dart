@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:uncloud/l10n/locale_controller.dart';
@@ -60,5 +61,8 @@ void main() {
 
     expect(find.text('数据只属于你'), findsOneWidget);
     expect(find.text('跳过'), findsOneWidget);
+
+    final context = tester.element(find.text('跳过'));
+    expect(MaterialLocalizations.of(context).okButtonLabel, '确定');
   });
 }

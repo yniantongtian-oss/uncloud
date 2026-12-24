@@ -30,8 +30,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Migrated app and widget tests to Flutter’s standalone Material library and its localization delegates. The app now declares the Dart 3.13 and Flutter 3.47 minimums already required by its lockfile.
+- Updated the file picker to 13.6.3 and Provider to 6.1.6.
 - CI runs `flutter analyze --fatal-infos`. The app enables strict casts, inference, and raw types, plus a stricter lint set.
-- Direct dependency on `package:crypto` for SHA-256 device ids and picked-file hashes. SDK constraint is `>=3.10.0 <4.0.0` (file_picker 13).
+- Direct dependency on `package:crypto` for SHA-256 device ids and picked-file hashes.
 - README feature list matches v0.1: auto backup / map / local AI are labeled as upcoming.
 - Desktop app talks to the Node core when `core/bin/uncloud.js` is present: LAN scan, pairing QR from the real identity, file send via CLI, and a background `uncloud serve` receiver into Documents/Uncloud.
 - Flutter Android / Windows / web platform folders generated so the app can actually be built.
